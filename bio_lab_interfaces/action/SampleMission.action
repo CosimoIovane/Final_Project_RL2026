@@ -1,0 +1,16 @@
+# Goal
+string vial_color
+bool enable_fine_alignment
+---
+# Result
+bool success
+float64 total_time
+float64 arm_rmse
+float64 handover_error
+float64 min_obstacle_clearance
+string summary
+---
+# Feedback
+string stage
+float64 progress
+string detail

@@ -1,0 +1,18 @@
+visual_nav_server:
+  ros__parameters:
+    use_sim_time: true
+    control_rate_hz: 20.0
+    max_linear_vel: 0.30
+    max_angular_vel: 0.85
+    kv_ibvs: 0.55
+    kw_ibvs: 1.15
+    dock_distance_tol: 0.035
+    dock_u_tol: 0.12
+    fine_align_tol: 0.015
+    obstacle_trigger_dist: 0.86
+    obstacle_side_dist: 0.48
+    obstacle_stop_dist: 0.26
+    repulsive_gain: 1.45
+    reverse_duration_s: 2.2
+    reverse_speed: -0.16
+    corridor_heading_odom_rad: -1.48

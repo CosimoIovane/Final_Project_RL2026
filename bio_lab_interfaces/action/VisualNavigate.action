@@ -1,0 +1,22 @@
+# Goal
+string mode
+string target_label
+float64 desired_distance
+float64 target_x
+float64 target_y
+float64 timeout
+---
+# Result
+bool success
+float64 final_distance_error
+float64 final_lateral_error
+float64 min_obstacle_clearance
+float64 elapsed_time
+string message
+---
+# Feedback
+string phase
+bool target_visible
+float64 estimated_distance
+float64 u_norm
+float64 min_lidar_range

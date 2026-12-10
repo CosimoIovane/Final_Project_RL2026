@@ -1,0 +1,18 @@
+lab_coordinator:
+  ros__parameters:
+    use_sim_time: true
+    default_vial_color: "red"
+    auto_start: false
+    auto_start_delay_s: 6.0
+    enable_fine_alignment: false
+    record_metrics: true
+    metrics_dir: "/tmp"
+    vial_mass_kg: 0.05
+    handover_dock_dist_m: 0.090
+    station_dock_dist_m: 0.25
+    home_dock_dist_m: 0.44
+    auto_return_home: true
+    handover_target_x: 0.0
+    handover_target_y: -0.205
+    grasp_z_m: 0.222
+    place_z_m: 0.252

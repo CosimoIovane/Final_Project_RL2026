@@ -1,0 +1,9 @@
+std_msgs/Header header
+string label
+geometry_msgs/Point position
+float64 u_norm
+float64 v_norm
+float64 apparent_width_px
+float64 estimated_distance
+float64 area_px
+float64 confidence

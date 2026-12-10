@@ -1,0 +1,6 @@
+string target_model
+string robot_name
+bool attach
+---
+bool success
+string message

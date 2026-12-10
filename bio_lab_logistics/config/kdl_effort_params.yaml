@@ -1,0 +1,19 @@
+armando_cartesian_effort:
+  ros__parameters:
+    use_sim_time: true
+    root_link: "world"
+    tip_link: "ee_tip"
+    control_mode: "operational_space_id"
+    control_rate_hz: 200.0
+    kp_pos: 130.0
+    kd_pos: 23.0
+    ki_pos: 95.0
+    kp_imp: 160.0
+    kd_imp: 18.0
+    damping_lambda: 0.02
+    nullspace_kp: 140.0
+    nullspace_kd: 18.0
+    nullspace_pitch_sum_des: 3.14159
+    integral_limit: 0.08
+    torque_limit: 12.0
+    pos_tolerance: 0.008

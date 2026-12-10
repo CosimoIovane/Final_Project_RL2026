@@ -1,0 +1,17 @@
+# Goal
+string mode
+geometry_msgs/Point target_position
+float64 duration
+float64 payload_mass
+---
+# Result
+bool success
+float64 final_error
+float64 rmse
+float64 max_torque_norm
+string message
+---
+# Feedback
+float64 progress
+float64 position_error
+geometry_msgs/Point current_position

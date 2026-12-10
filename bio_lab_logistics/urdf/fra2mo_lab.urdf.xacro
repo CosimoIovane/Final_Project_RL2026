@@ -1,0 +1,355 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fra2mo">
+
+  <xacro:property name="M_PI" value="3.1415926535897931" />
+  <xacro:property name="M_PI_2" value="1.570796327" />
+  <xacro:property name="mesh_path" value="$(find bio_lab_logistics)/meshes/fra2mo" />
+
+  <xacro:property name="base_height" value="0.180" />
+  <xacro:property name="base_radius" value="0.11" />
+  <xacro:property name="base_mass" value="5.0" />
+  <xacro:property name="wheel_mass" value="2.5" />
+  <xacro:property name="wheel_radius" value="0.035" />
+  <xacro:property name="wheel_axle" value="0.13" />
+
+  <material name="Black"><color rgba="0.0 0.0 0.0 1.0" /></material>
+  <material name="White"><color rgba="1.0 1.0 1.0 1.0" /></material>
+  <material name="Blue"><color rgba="0.0 0.0 0.8 1.0" /></material>
+  <material name="MagentaTray"><color rgba="0.95 0.05 0.90 1.0" /></material>
+
+  <xacro:macro name="cylinder_inertia" params="m r h">
+    <inertia ixx="${m*(3*r*r+h*h)/12}" ixy="0" ixz="0"
+             iyy="${m*(3*r*r+h*h)/12}" iyz="0"
+             izz="${(m*r*r)/2}" />
+  </xacro:macro>
+
+  <!-- Base Footprint & Chassis -->
+  <link name="base_footprint" />
+
+  <joint name="base_footprint_joint" type="fixed">
+    <parent link="base_footprint" />
+    <child link="base_link" />
+    <origin xyz="0.0 0.0 0.059" rpy="0 0 0" />
+  </joint>
+
+  <link name="base_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="${base_mass}" />
+      <xacro:cylinder_inertia m="${base_mass}" r="${base_radius}" h="${base_height}" />
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="file://${mesh_path}/rl_fra2mo_body.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Blue" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="${base_height}" radius="${base_radius}" />
+      </geometry>
+      <origin xyz="0 0.0 ${(base_height/2.0)-0.05}" rpy="0 0 0" />
+    </collision>
+  </link>
+
+  <!-- Low-friction rear caster sphere -->
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link" />
+    <child link="caster_link" />
+    <origin xyz="-0.0825 0.0 -0.04" rpy="0 0 0" />
+  </joint>
+  <link name="caster_link">
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.05" />
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001" />
+    </inertial>
+    <collision>
+      <geometry>
+        <sphere radius="0.019" />
+      </geometry>
+    </collision>
+  </link>
+  <gazebo reference="caster_link">
+    <mu1>0.005</mu1>
+    <mu2>0.005</mu2>
+  </gazebo>
+  <gazebo reference="left_wheel_link">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+  </gazebo>
+  <gazebo reference="right_wheel_link">
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+  </gazebo>
+
+  <!-- Left Wheel -->
+  <link name="left_wheel_link">
+    <visual>
+      <geometry>
+        <mesh filename="file://${mesh_path}/rl_fra2mo_wheel.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Black" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.006" radius="${wheel_radius}" />
+      </geometry>
+      <origin xyz="0 0.003 0" rpy="${M_PI_2} 0 0" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001" />
+    </inertial>
+  </link>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="left_wheel_link" />
+    <origin xyz="0.04025 0.062 -0.024" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit effort="100" velocity="100" />
+    <dynamics damping="0.5" friction="0.01" />
+  </joint>
+
+  <!-- Right Wheel -->
+  <link name="right_wheel_link">
+    <visual>
+      <geometry>
+        <mesh filename="file://${mesh_path}/rl_fra2mo_wheel.stl" scale="0.001 0.001 0.001" />
+      </geometry>
+      <material name="Black" />
+      <origin xyz="0 0 0" rpy="0 0 0" />
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder length="0.006" radius="${wheel_radius}" />
+      </geometry>
+      <origin xyz="0 0.003 0" rpy="${M_PI_2} 0 0" />
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="${wheel_mass}" />
+      <inertia ixx="0.001" ixy="0.0" ixz="0.0" iyy="0.001" iyz="0.0" izz="0.001" />
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link" />
+    <child link="right_wheel_link" />
+    <origin xyz="0.04025 -0.062 -0.024" rpy="0 0 ${-M_PI}" />
+    <axis xyz="0 -1 0" />
+    <limit effort="100" velocity="100" />
+    <dynamics damping="0.5" friction="0.01" />
+  </joint>
+
+  <!-- Magenta Markerless Tire Carrier Tray on front deck (top z_world = 0.059 + 0.128 + 0.004 = 0.191 m) -->
+  <joint name="fra2mo_tray_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="fra2mo_tray_link"/>
+    <origin xyz="0.068 0.0 0.128" rpy="0 0 0"/>
+  </joint>
+
+  <link name="fra2mo_tray_link">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.05"/>
+      <inertia ixx="0.00004" ixy="0" ixz="0" iyy="0.00004" iyz="0" izz="0.00007"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <cylinder radius="0.052" length="0.008"/>
+      </geometry>
+      <material name="MagentaTray"/>
+    </visual>
+    <collision>
+      <geometry>
+        <cylinder radius="0.052" length="0.008"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <gazebo reference="fra2mo_tray_link">
+    <visual>
+      <material>
+        <ambient>0.95 0.05 0.90 1</ambient>
+        <diffuse>0.95 0.05 0.90 1</diffuse>
+        <emissive>0.20 0.02 0.20 1</emissive>
+      </material>
+    </visual>
+  </gazebo>
+
+  <!-- 2D GPU LiDAR (scan plane at z_world = 0.254 m: hits 0.28 m cart, clears 0.231 m carried vial) -->
+  <joint name="lab_laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_frame"/>
+    <origin xyz="-0.02 0.0 0.195" rpy="0 0 0"/>
+  </joint>
+
+  <link name="laser_frame">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="0.08"/>
+      <xacro:cylinder_inertia m="0.08" r="0.037" h="0.04" />
+    </inertial>
+    <visual>
+      <origin rpy="0 0 ${-M_PI_2}" xyz="0.0 0.0 -0.02"/>
+      <geometry>
+        <mesh filename="file://${mesh_path}/lidar.stl" scale="0.001 0.001 0.001"/>
+      </geometry>
+      <material name="White"/>
+    </visual>
+    <collision>
+      <origin xyz="0.0 0.0 -0.02" rpy="0 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.037"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <gazebo reference="laser_frame">
+    <sensor name="laser_frame" type="gpu_lidar">
+      <topic>/lidar</topic>
+      <update_rate>15</update_rate>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>360</samples>
+            <resolution>1</resolution>
+            <min_angle>-2.356</min_angle>
+            <max_angle>2.356</max_angle>
+          </horizontal>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>8.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+      <always_on>true</always_on>
+      <visualize>false</visualize>
+      <ignition_frame_id>laser_frame</ignition_frame_id>
+    </sensor>
+  </gazebo>
+
+  <!-- Front RGB Camera on nose (horizontal, z_world = 0.126 m, below tray) -->
+  <joint name="fra2mo_camera_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="fra2mo_camera_link"/>
+    <origin xyz="0.110 0.0 0.067" rpy="0 0 0"/>
+  </joint>
+
+  <link name="fra2mo_camera_link">
+    <inertial>
+      <origin xyz="0 0 0"/>
+      <mass value="0.03"/>
+      <inertia ixx="0.00001" ixy="0" ixz="0" iyy="0.00001" iyz="0" izz="0.00001"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <box size="0.02 0.045 0.02"/>
+      </geometry>
+      <material name="Black"/>
+    </visual>
+  </link>
+
+  <joint name="fra2mo_camera_optical_joint" type="fixed">
+    <parent link="fra2mo_camera_link"/>
+    <child link="fra2mo_camera_optical_frame"/>
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963"/>
+  </joint>
+  <link name="fra2mo_camera_optical_frame"/>
+
+  <gazebo reference="fra2mo_camera_link">
+    <sensor name="fra2mo_front_camera" type="camera">
+      <always_on>true</always_on>
+      <update_rate>20</update_rate>
+      <visualize>false</visualize>
+      <topic>/fra2mo/camera/image_raw</topic>
+      <camera>
+        <camera_info_topic>/fra2mo/camera/camera_info</camera_info_topic>
+        <horizontal_fov>1.15</horizontal_fov>
+        <image>
+          <width>640</width>
+          <height>480</height>
+          <format>R8G8B8</format>
+        </image>
+        <clip>
+          <near>0.05</near>
+          <far>20.0</far>
+        </clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+  <!-- Ignition Gazebo Fortress DiffDrive + OdometryPublisher (exact RViz TF) + JointStatePublisher + DetachableJoints -->
+  <gazebo>
+    <plugin filename="libignition-gazebo-diff-drive-system.so"
+            name="ignition::gazebo::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>${wheel_axle}</wheel_separation>
+      <wheel_radius>${wheel_radius}</wheel_radius>
+      <odom_publish_frequency>10</odom_publish_frequency>
+      <topic>/cmd_vel</topic>
+      <odom_topic>/model/fra2mo/wheel_odometry</odom_topic>
+      <tf_topic>/fra2mo/wheel_tf</tf_topic>
+      <frame_id>fra2mo/odom</frame_id>
+      <child_frame_id>base_footprint</child_frame_id>
+    </plugin>
+
+    <plugin filename="libignition-gazebo-odometry-publisher-system.so"
+            name="ignition::gazebo::systems::OdometryPublisher">
+      <odom_frame>world</odom_frame>
+      <robot_base_frame>base_footprint</robot_base_frame>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <odom_topic>/model/fra2mo/odometry</odom_topic>
+      <tf_topic>/fra2mo/tf</tf_topic>
+      <dimensions>2</dimensions>
+    </plugin>
+
+    <plugin filename="libignition-gazebo-joint-state-publisher-system.so"
+            name="ignition::gazebo::systems::JointStatePublisher">
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+      <topic>/fra2mo/joint_states</topic>
+    </plugin>
+
+    <plugin filename="libignition-gazebo-detachable-joint-system.so"
+            name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>base_footprint</parent_link>
+      <child_model>vial_red</child_model>
+      <child_link>vial_link</child_link>
+      <initial_attach>false</initial_attach>
+      <attach_topic>/fra2mo/attach_vial_red</attach_topic>
+      <detach_topic>/fra2mo/detach_vial_red</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
+    <plugin filename="libignition-gazebo-detachable-joint-system.so"
+            name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>base_footprint</parent_link>
+      <child_model>vial_yellow</child_model>
+      <child_link>vial_link</child_link>
+      <initial_attach>false</initial_attach>
+      <attach_topic>/fra2mo/attach_vial_yellow</attach_topic>
+      <detach_topic>/fra2mo/detach_vial_yellow</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+
+    <plugin filename="libignition-gazebo-detachable-joint-system.so"
+            name="ignition::gazebo::systems::DetachableJoint">
+      <parent_link>base_footprint</parent_link>
+      <child_model>vial_blue</child_model>
+      <child_link>vial_link</child_link>
+      <initial_attach>false</initial_attach>
+      <attach_topic>/fra2mo/attach_vial_blue</attach_topic>
+      <detach_topic>/fra2mo/detach_vial_blue</detach_topic>
+      <suppress_child_warning>true</suppress_child_warning>
+    </plugin>
+  </gazebo>
+
+</robot>

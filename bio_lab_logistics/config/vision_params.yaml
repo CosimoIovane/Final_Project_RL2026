@@ -1,0 +1,21 @@
+overhead_vision_node:
+  ros__parameters:
+    use_sim_time: true
+    camera_x: 0.0
+    camera_y: 0.0
+    camera_z: 1.40
+    vial_top_z: 0.200
+    fra2mo_tray_z: 0.191
+    min_area_px: 120.0
+    default_hfov: 1.05
+    publish_debug_image: true
+
+fra2mo_vision_node:
+  ros__parameters:
+    use_sim_time: true
+    handover_beacon_width_m: 0.07
+    analysis_beacon_height_m: 0.070
+    home_beacon_width_m: 0.24
+    min_area_px: 100.0
+    default_hfov: 1.15
+    publish_debug_image: true
