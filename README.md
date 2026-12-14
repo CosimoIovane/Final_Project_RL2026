@@ -6,18 +6,18 @@ A self-contained, modular ROS 2 collaborative multi-robot simulation using **Arm
 
 ---
 
-## Evaluation Criteria Coverage (High-Score Targets)
+## System Overview & Key Technical Features
 
-| Criterion | High-Score Target | Project Implementation |
+| Subsystem | Approach | Project Implementation |
 | :--- | :--- | :--- |
-| **Robot Roles** | **Collaboration** | Parallel task execution + overhead-measured adaptive handover onto Fra2mo's tray, followed by coordinated wait-for-homing before departure. |
-| **ROS Architecture** | **Actions** | Custom `bio_lab_interfaces` package with 3 ROS 2 Actions (`SampleMission`, `MoveCartesian`, `VisualNavigate`), 1 Service (`SetGripper`), and 2 custom Messages (`DetectedObject`, `DetectedObjectArray`), including non-interruptible arm safety (`REJECT`) and Fra2mo cancel + automatic recovery. |
-| **World Complexity** | **Custom world** | Custom `bio_lab.sdf` laboratory environment: walls, corridor markings, loading bench, vial rack with 3 dynamic reagent vials (`vial_red`, `vial_yellow`, `vial_blue`), instrument cart obstacle, green floor lane + stop bar, purple home beacon, overhead camera, and analysis bench. |
-| **Arm Controller** | **Effort** | `ign_ros2_control` `effort` interface (`JointGroupEffortController`) driven at 200 Hz by a C++ KDL **Operational-Space Inverse Dynamics** controller (`M(q), C(q,dq), G(q)` + payload gravity feedforward + vertical wrist null-space `pitch_sum = pi`), plus `cartesian_impedance` mode. |
-| **Arm Motion** | **Cartesian** | `C²`-smooth quintic trajectories in 3D Cartesian space with automatic collision-free cylindrical arc around `+X` when crossing between `+Y` and `-Y`. |
-| **Navigation** | **Vision-based** | Markerless **IBVS** on cyan/purple beacons + **green floor lane following** (`fra2mo_vision_node.py`) fused with reactive 2D LiDAR obstacle avoidance and bench stop-bar docking. |
-| **Vision** | **Markerless** | OpenCV HSV segmentation + morphological filtering + circularity/centroid + exact pinhole 3D deprojection (`overhead_vision_node.py`, `fra2mo_vision_node.py`) with zero fiducial markers. |
-| **Code** | **Configurable launch** | Master launch `lab_mission.launch.py` with CLI arguments (`vial_color`, `control_mode`, `auto_start`, `enable_fine_alignment`, `record_metrics`, `use_rviz`, `headless`), YAML parameter files, and incremental step launches (`world_only` -> `step4_navigation`). |
+| **Multi-Robot Coordination** | **Collaboration** | Parallel task execution + overhead-measured adaptive handover onto Fra2mo's tray, followed by coordinated wait-for-homing before departure. |
+| **ROS 2 Communication** | **Actions & Services** | Custom `bio_lab_interfaces` package with 3 ROS 2 Actions (`SampleMission`, `MoveCartesian`, `VisualNavigate`), 1 Service (`SetGripper`), and 2 custom Messages (`DetectedObject`, `DetectedObjectArray`), including non-interruptible arm safety (`REJECT`) and Fra2mo cancel + automatic recovery. |
+| **Simulation Environment** | **Custom Gazebo World** | Custom `bio_lab.sdf` laboratory environment: walls, corridor markings, loading bench, vial rack with 3 dynamic reagent vials (`vial_red`, `vial_yellow`, `vial_blue`), instrument cart obstacle, green floor lane + stop bar, purple home beacon, overhead camera, and analysis bench. |
+| **Manipulator Control** | **Effort Control** | `ign_ros2_control` `effort` interface (`JointGroupEffortController`) driven at 200 Hz by a C++ KDL **Operational-Space Inverse Dynamics** controller (`M(q), C(q,dq), G(q)` + payload gravity feedforward + vertical wrist null-space `pitch_sum = pi`), plus `cartesian_impedance` mode. |
+| **Manipulator Planning** | **Cartesian Trajectories** | `C²`-smooth quintic trajectories in 3D Cartesian space with automatic collision-free cylindrical arc around `+X` when crossing between `+Y` and `-Y`. |
+| **Mobile Navigation** | **Vision-Based + LiDAR** | Markerless **IBVS** on cyan/purple beacons + **green floor lane following** (`fra2mo_vision_node.py`) fused with reactive 2D LiDAR obstacle avoidance and bench stop-bar docking. |
+| **Perception** | **Markerless Vision** | OpenCV HSV segmentation + morphological filtering + circularity/centroid + exact pinhole 3D deprojection (`overhead_vision_node.py`, `fra2mo_vision_node.py`) with zero fiducial markers. |
+| **Software Organization** | **Configurable Launch** | Master launch `lab_mission.launch.py` with CLI arguments (`vial_color`, `control_mode`, `auto_start`, `enable_fine_alignment`, `record_metrics`, `use_rviz`, `headless`), YAML parameter files, and incremental step launches (`world_only` -> `step4_navigation`). |
 
 ---
 
