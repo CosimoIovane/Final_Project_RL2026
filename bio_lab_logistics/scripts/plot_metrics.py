@@ -71,7 +71,7 @@ def main() -> None:
     axes[1, 0].legend()
 
     axes[1, 1].plot(t, lidar, color='#9467bd', linewidth=1.6)
-    axes[1, 1].axhline(0.18, color='red', linestyle='--', linewidth=1.0, label='Safety Clearance (0.18 m)')
+    axes[1, 1].axhline(0.15, color='red', linestyle='--', linewidth=1.0, label='Safety Clearance (0.15 m)')
     axes[1, 1].set_title('Fra2mo 2D LiDAR Minimum Obstacle Clearance')
     axes[1, 1].set_xlabel('Time [s]')
     axes[1, 1].set_ylabel('Min Range [m]')

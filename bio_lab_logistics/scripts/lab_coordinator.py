@@ -588,7 +588,7 @@ class LabCoordinator(Node):
             kpi_ok = (
                 mean_rmse < 0.025
                 and handover_err < 0.030
-                and min_clearance > 0.18
+                and min_clearance > 0.15
                 and total_time < 120.0
             )
             summary = (

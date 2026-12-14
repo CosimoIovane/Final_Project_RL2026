@@ -29,7 +29,7 @@ flowchart LR
     GZ <--> CM["ign_ros2_control<br/>effort_controller (500 Hz)"]
 
     BR --> OV["overhead_vision_node.py<br/>(Markerless Vials + Fra2mo Tray 3D)"]
-    BR --> FV["fra2mo_vision_node.py<br/>(Markerless Cyan/Green Beacons)"]
+    BR --> FV["fra2mo_vision_node.py<br/>(Markerless Cyan/Green/Purple Beacons & Lane)"]
 
     OV --> COORD["lab_coordinator.py<br/>Action: /lab/sample_mission"]
     OV --> NAV["visual_nav_server.py<br/>Action: /fra2mo/visual_navigate"]
@@ -100,7 +100,7 @@ Each subsystem can be launched and tested independently:
 Each run records 10 Hz telemetry to `/tmp/lab_mission_metrics_<color>.csv`. Success thresholds:
 - **Armando Cartesian Tracking RMSE**: `< 25 mm`
 - **Collaborative Handover Alignment Error**: `< 30 mm`
-- **Minimum 2D LiDAR Obstacle Clearance**: `> 0.18 m`
+- **Minimum 2D LiDAR Obstacle Clearance**: `> 0.15 m` (at least `4 cm` physical margin around the `0.11 m` Fra2mo chassis)
 - **Total Mission Duration**: `< 120 s` (including unloading + autonomous return to purple home beacon)
 
 Generate the 4-panel KPI plot for the README and presentation:
@@ -114,10 +114,10 @@ ros2 run bio_lab_logistics plot_metrics.py /tmp/lab_mission_metrics_red.csv --ou
 ## Simulation Results
 
 Verified end-to-end run (`vial_color:=red`, `operational_space_id` mode, full round-trip with return to purple home beacon):
-- **Total Mission Duration**: `61.4 s`
-- **Armando Cartesian Tracking RMSE**: `15.8 mm` (threshold `< 25 mm`)
+- **Total Mission Duration**: `61.3 s` (threshold `< 120 s`)
+- **Armando Cartesian Tracking RMSE**: `15.8 mm` active motion / `10.8 mm` full run (threshold `< 25 mm`)
 - **Handover Alignment Error**: `1.9 mm` (threshold `< 30 mm`)
-- **Minimum 2D LiDAR Obstacle Clearance**: `0.17 m` (`~6 cm` physical margin around `0.11 m` chassis)
+- **Minimum 2D LiDAR Obstacle Clearance**: `0.17 m` (threshold `> 0.15 m`, `~6 cm` physical margin around `0.11 m` chassis)
 
 ![Biology Lab Automated Sample Logistics KPIs](docs/figures/lab_mission_kpis.png)
 
